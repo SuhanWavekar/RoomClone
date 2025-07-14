@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room</title>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="/css/room.css" />
+</head>
+<body>
+  <div id="container">
+    <!-- Top Bar -->
+    <div id="top-bar">
+      <div id="timer" onclick="openTimerPopup()">
+        <span id="countdown-display">25:00</span>
+      </div>
+      <div id="music-dropdown">🎵 Music</div>
+    </div>
+
+    <!-- Video Grid (Replaces User Boxes) -->
+    <div id="video-grid"></div>
+
+    <!-- Bottom Section Container -->
+    <div id="main-content">
+      <!-- Bottom Left: Chat -->
+      <div id="chatbox">
+        <div id="chat-box"></div>
+        <div id="chat-input-area">
+          <input id="chat-input" type="text" placeholder="Type a message..." />
+          <button id="send-btn">Send</button>
+        </div>
+      </div>
+
+      <!-- Bottom Right: YouTube -->
+      <div id="youtube">
+        📺 YouTube Frame [Min/Max]
+      </div>
+    </div>
+  </div>
+
+  <!-- Popups -->
+  <div id="timer-popup" class="hidden">
+    <h2>Set Timer</h2>
+    <label>Study Time (minutes): <input type="number" id="study-time" min="1" value="25" /></label>
+    <label>Break Time (minutes): <input type="number" id="break-time" min="1" value="5" /></label>
+    <label><input type="checkbox" id="loop-toggle" /> Loop</label>
+    <button onclick="startTimerSequence()">Start</button>
+    <button onclick="closeTimerPopup()">Cancel</button>
+  </div>
+
+  <div id="music-popup" class="popup">
+    <h3>Music</h3>
+    <p>Lofi <input type="range" /></p>
+    <p>Rain <input type="range" /></p>
+    <p>Jazz <input type="range" /></p>
+    <p>Fireplace <input type="range" /></p>
+  </div>
+
+  <!-- Room ID Popup -->
+  <div id="room-id-popup" class="popup">
+    Room Link / ID: <span id="room-link">...</span>
+  </div>
+
+  <!-- JS Modules -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+  <script src="/js/socket.js"></script> 
+  <script src="/js/timer.js"></script>
+  <script src="/js/chatbox.js"></script>
+  <script src="/js/youtubeframe.js"></script>
+  <script src="/js/music.js"></script>
+  <script src="/js/user.js"></script>
+  <script src="/js/video.js"></script> <!-- New Video Chat -->
+</body>
+</html>
